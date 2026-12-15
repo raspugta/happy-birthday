@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday ✦</title>
+  <meta name="description" content="A little birthday surprise, made entirely of words. Press start, sound on.">
+  <meta property="og:title" content="Happy Birthday ✦">
+  <meta property="og:description" content="A little surprise, made of words. Press start, sound on 🔊">
+  <meta name="theme-color" content="#07050f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="A 3D birthday cake built from glowing words"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header id="title" class="hidden">
+    <h1 class="t-main">Happy Birthday</h1>
+    <div class="t-name" id="titleName"></div>
+  </header>
+
+  <p id="caption" aria-live="polite"></p>
+
+  <div id="wish" class="hidden">
+    <p class="wish-label">now blow out the candles</p>
+    <div class="wish-row">
+      <button id="micBtn" class="pill">🎤 blow into your mic</button>
+      <button id="tapBtn" class="pill ghost">or tap to blow</button>
+    </div>
+    <div id="meter"><span></span></div>
+  </div>
+
+  <nav id="hud" class="hidden">
+    <button id="replayBtn" class="pill ghost small">↺ replay</button>
+    <button id="letterBtn" class="pill ghost small">✉ letter</button>
+    <span class="hint">drag to spin · tap the sky for fireworks</span>
+  </nav>
+
+  <button id="soundBtn" aria-label="Toggle sound">🔊</button>
+
+  <section id="intro">
+    <div class="intro-inner">
+      <p class="kicker">a little something, made of words</p>
+      <h2 class="intro-title">for <span id="introName">you</span></h2>
+      <button id="startBtn" disabled>
+        <span class="ring"></span><span class="ring r2"></span>
+        <span class="label">preparing…</span>
+      </button>
+      <p class="hint">turn your sound on 🔊</p>
+    </div>
+    <button id="customBtn" class="link" type="button">✎ make one for someone</button>
+    <form id="custom" class="card hidden" autocomplete="off">
+      <p class="card-title">Make it theirs</p>
+      <label>their name<input name="name" maxlength="22" placeholder="e.g. Riya"></label>
+      <label>from<input name="from" maxlength="32" placeholder="your name"></label>
+      <label>letter (optional)<textarea name="msg" rows="3" maxlength="700" placeholder="a few words from you…"></textarea></label>
+      <button class="pill" type="submit">create & copy link</button>
+      <input id="customOut" class="hidden" readonly>
+    </form>
+  </section>
+
+  <section id="letter" class="hidden">
+    <article class="card letter-card">
+      <div class="seal">✦</div>
+      <div id="letterText"></div>
+      <div id="letterSign"></div>
+      <div class="letter-actions"><button id="closeLetter" class="pill">close ✦</button></div>
+    </article>
+  </section>
+
+  <div id="fallback" class="hidden">
+    <p>Your browser couldn't start WebGL 😢<br>Try opening this link in Chrome, Safari or Firefox.</p>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
