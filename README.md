@@ -14,7 +14,7 @@ Add URL parameters:
 
 | param  | what it does                                              |
 |--------|-----------------------------------------------------------|
-| `name` | whose birthday it is: shown in the title, the cake and the text |
+| `name` | whose birthday it is (default: Aditi): shown in the title, the cake and the text |
 | `from` | signs the letter                                          |
 | `msg`  | replaces the default letter                               |
 

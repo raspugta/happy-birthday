@@ -6,21 +6,22 @@ const rand = (a = 0, b = 1) => a + Math.random() * (b - a);
 
 /* ---------------------------------------------------------------- vocabulary */
 const MAIN = [
-  'happy', 'birthday', 'joy', 'smile', 'love', 'wish', 'dream', 'laugh', 'shine', 'cheers',
-  'magic', 'bliss', 'sunshine', 'sparkle', 'celebrate', 'forever', 'beautiful', 'grateful',
-  'adventure', 'memories', 'hugs', 'kindness', 'wonder', 'glow', 'delight', 'party', 'cake',
+  'happy', 'birthday', 'joy', 'smile', 'friendship', 'wish', 'dream', 'laugh', 'shine', 'cheers',
+  'magic', 'bliss', 'sunshine', 'sparkle', 'celebrate', 'besties', 'awesome', 'grateful',
+  'adventure', 'memories', 'high five', 'kindness', 'wonder', 'glow', 'delight', 'party', 'cake',
   'candles', 'confetti', 'balloons', 'another year', 'best day ever', 'make a wish',
-  "you're amazing", 'stay golden', 'keep shining', 'sweetheart', 'legend', 'precious',
-  'radiant', 'gorgeous', 'brilliant', 'one of a kind', 'stardust', 'happiness', 'blessed',
+  "you're amazing", 'stay golden', 'keep shining', 'good vibes', 'legend', 'iconic',
+  'radiant', 'epic', 'brilliant', 'one of a kind', 'stardust', 'happiness', 'blessed',
   'peace', 'health', 'success', 'music', 'dance', 'friends', 'family', 'gifts', 'surprise',
-  'treasure', 'lucky', 'cherished', 'golden', 'bright', 'cozy', 'warmth', 'hope', 'courage',
-  'sugar', 'honey', 'frosting', 'sprinkles', 'cheers to you', 'Feliz cumpleaños',
+  'road trips', 'lucky', 'inside jokes', 'golden', 'bright', 'snacks', 'fun', 'hope', 'courage',
+  'sugar', 'level up', 'frosting', 'sprinkles', 'cheers to you', 'Feliz cumpleaños',
   'Joyeux anniversaire', 'Buon compleanno', 'Alles Gute', 'जन्मदिन मुबारक', 'Happy Birthday',
-  'more life', 'big hugs', 'so loved', 'shine on', 'wild & free', 'sweet', 'you',
+  'more life', 'big wins', 'squad', 'shine on', 'wild & free', 'sweet', 'you', 'good times',
+  'laughs', 'crew', 'wow', 'champion',
 ];
-const TINY = ['♥', '✦', '★', 'yay', 'joy', 'wish', '✿', 'hug', 'sweet', 'glow', 'xoxo', '♡'];
-const CANDLE = ['wish', 'joy', 'glow', 'shine', 'love', 'dream', 'smile', 'yay', 'hope', 'bliss'];
-const FRUIT = ['love', '♥', 'berry', 'sweet', '♡', 'cherry'];
+const TINY = ['✦', '★', 'yay', 'joy', 'wish', '✿', 'fun', 'sweet', 'glow', 'wow', '✧', '☆'];
+const CANDLE = ['wish', 'joy', 'glow', 'shine', 'fun', 'dream', 'smile', 'yay', 'hope', 'bliss'];
+const FRUIT = ['berry', 'yum', 'sweet', 'cherry', '★', 'treat'];
 
 export function buildVocabulary(name) {
   const words = [];
@@ -29,7 +30,7 @@ export function buildVocabulary(name) {
     if (!index.has(w)) { index.set(w, words.length); words.push(w); }
     return index.get(w);
   };
-  const nameWord = name || 'you';
+  const nameWord = name || 'Aditi';
   const groups = {
     main: MAIN.map(add),
     tiny: TINY.map(add),

@@ -11,16 +11,16 @@ import { makeSky, makeStars, glowTexture, makeFlame, Sparks, Confetti } from './
 /* ================================================================ personalisation */
 const params = new URLSearchParams(location.search);
 const clean = (s, n) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
-const NAME = clean(params.get('name'), 22);
+const NAME = clean(params.get('name'), 22) || 'Aditi';
 const FROM = clean(params.get('from'), 32);
 const MSG = (params.get('msg') || '').trim().slice(0, 700);
 
-const LETTER = MSG || `Happy birthday${NAME ? ', ' + NAME : ''}! 🎂
+const LETTER = MSG || `Happy birthday, ${NAME}! 🎂
 
-Every word on that cake was picked for you: every joy, every smile, every wish. I hope this year is as bright as those candles, as sweet as that frosting, and as full of magic as you are.
+Every word on that cake was picked for you: every laugh, every adventure, every inside joke, every wish. Hope this year brings you tons of fun, big wins, great people, and way too much cake.
 
-Here's to more laughter, more adventures, and more days that feel exactly like this one.`;
-const SIGN = FROM ? `with love,\n${FROM} ✦` : 'with love ✦';
+Thanks for being such an awesome friend. Here's to more laughs, more road trips, and more memories. Have the best day ever! 🎉`;
+const SIGN = FROM ? `— ${FROM} ✦` : "— your friend ✦";
 
 /* ================================================================ dom */
 const $ = (id) => document.getElementById(id);
@@ -322,7 +322,7 @@ function camBasis() {
 function launch(target, kind) {
   const from = target.clone();
   from.y = -1.5; from.addScaledVector(camR, (Math.random() - 0.5) * 3);
-  kind = kind || ['peony', 'peony', 'heart', 'ring', 'willow', 'peony'][(Math.random() * 6) | 0];
+  kind = kind || ['peony', 'peony', 'star', 'ring', 'willow', 'peony'][(Math.random() * 6) | 0];
   const c1 = FW_COLORS[(Math.random() * FW_COLORS.length) | 0], c2 = FW_COLORS[(Math.random() * FW_COLORS.length) | 0];
   rockets.push({ from, target, t: 0, T: 0.9 + Math.random() * 0.4, kind, c1, c2 });
   sound.launch();
@@ -337,15 +337,19 @@ function explode(r) {
   const col = (c) => [c[0] * boost, c[1] * boost, c[2] * boost];
   const A = col(r.c1), B = col(r.c2);
   sound.boom();
-  if (r.kind === 'heart') {
+  if (r.kind === 'star') {
     camBasis();
     const n = 170;
     for (let i = 0; i < n; i++) {
       const t = (i / n) * Math.PI * 2;
-      const hx = 16 * Math.pow(Math.sin(t), 3);
-      const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-      tmpV.set(0, 0, 0).addScaledVector(camR, hx * 0.3).addScaledVector(camU, hy * 0.3);
-      sparks.emit(p.x, p.y, p.z, tmpV.x, tmpV.y + 0.4, tmpV.z, i % 2 ? A : col(PAL.rose), 2.2 + Math.random() * 0.4, 0.19, 0);
+      // five-pointed star outline
+      const k = t / (Math.PI * 2) * 10, seg = Math.floor(k), f = k - seg;
+      const rad = (j) => (j % 2 ? 2.2 : 5.4);
+      const ang = (j) => Math.PI / 2 + (j / 10) * Math.PI * 2;
+      const x0 = Math.cos(ang(seg)) * rad(seg), y0 = Math.sin(ang(seg)) * rad(seg);
+      const x1 = Math.cos(ang(seg + 1)) * rad(seg + 1), y1 = Math.sin(ang(seg + 1)) * rad(seg + 1);
+      tmpV.set(0, 0, 0).addScaledVector(camR, x0 + (x1 - x0) * f).addScaledVector(camU, y0 + (y1 - y0) * f);
+      sparks.emit(p.x, p.y, p.z, tmpV.x, tmpV.y + 0.4, tmpV.z, i % 2 ? A : col(PAL.gold), 2.2 + Math.random() * 0.4, 0.19, 0);
     }
   } else if (r.kind === 'ring') {
     camBasis();
