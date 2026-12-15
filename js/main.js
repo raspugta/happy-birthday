@@ -17,10 +17,10 @@ const MSG = (params.get('msg') || '').trim().slice(0, 700);
 
 const LETTER = MSG || `Happy birthday, ${NAME}! 🎂
 
-Every word on that cake was picked for you: every laugh, every adventure, every inside joke, every wish. Hope this year brings you tons of fun, big wins, great people, and way too much cake.
+Wishing you a wonderful year ahead: good health, lots of happiness, and success in everything you're working towards.
 
-Thanks for being such an awesome friend. Here's to more laughs, more road trips, and more memories. Have the best day ever! 🎉`;
-const SIGN = FROM ? `— ${FROM} ✦` : "— your friend ✦";
+Hope your day is full of smiles, good food and good company. Have a great one! 🎉`;
+const SIGN = FROM ? `Best wishes,\n${FROM} ✦` : "Best wishes ✦";
 
 /* ================================================================ dom */
 const $ = (id) => document.getElementById(id);

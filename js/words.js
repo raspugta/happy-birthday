@@ -6,18 +6,18 @@ const rand = (a = 0, b = 1) => a + Math.random() * (b - a);
 
 /* ---------------------------------------------------------------- vocabulary */
 const MAIN = [
-  'happy', 'birthday', 'joy', 'smile', 'friendship', 'wish', 'dream', 'laugh', 'shine', 'cheers',
-  'magic', 'bliss', 'sunshine', 'sparkle', 'celebrate', 'besties', 'awesome', 'grateful',
-  'adventure', 'memories', 'high five', 'kindness', 'wonder', 'glow', 'delight', 'party', 'cake',
+  'happy', 'birthday', 'joy', 'smile', 'best wishes', 'wish', 'dream', 'laugh', 'shine', 'cheers',
+  'magic', 'bliss', 'sunshine', 'sparkle', 'celebrate', 'cheerful', 'awesome', 'grateful',
+  'adventure', 'good luck', 'high five', 'kindness', 'wonder', 'glow', 'delight', 'party', 'cake',
   'candles', 'confetti', 'balloons', 'another year', 'best day ever', 'make a wish',
   "you're amazing", 'stay golden', 'keep shining', 'good vibes', 'legend', 'iconic',
   'radiant', 'epic', 'brilliant', 'one of a kind', 'stardust', 'happiness', 'blessed',
-  'peace', 'health', 'success', 'music', 'dance', 'friends', 'family', 'gifts', 'surprise',
-  'road trips', 'lucky', 'inside jokes', 'golden', 'bright', 'snacks', 'fun', 'hope', 'courage',
-  'sugar', 'level up', 'frosting', 'sprinkles', 'cheers to you', 'Feliz cumpleaños',
+  'peace', 'health', 'success', 'music', 'dance', 'many returns', 'family', 'gifts', 'surprise',
+  'new goals', 'lucky', 'well done', 'golden', 'bright', 'snacks', 'fun', 'hope', 'courage',
+  'sugar', 'keep growing', 'frosting', 'sprinkles', 'cheers to you', 'Feliz cumpleaños',
   'Joyeux anniversaire', 'Buon compleanno', 'Alles Gute', 'जन्मदिन मुबारक', 'Happy Birthday',
-  'more life', 'big wins', 'squad', 'shine on', 'wild & free', 'sweet', 'you', 'good times',
-  'laughs', 'crew', 'wow', 'champion',
+  'more life', 'big wins', 'great year', 'shine on', 'wild & free', 'sweet', 'you', 'good health',
+  'laughs', 'all the best', 'wow', 'champion',
 ];
 const TINY = ['✦', '★', 'yay', 'joy', 'wish', '✿', 'fun', 'sweet', 'glow', 'wow', '✧', '☆'];
 const CANDLE = ['wish', 'joy', 'glow', 'shine', 'fun', 'dream', 'smile', 'yay', 'hope', 'bliss'];
